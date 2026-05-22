@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>INP Demo</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 700px;
+      margin: 40px auto;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>INP Demo</h1>
+
+  <button id="btn">Click me</button>
+
+  <div id="output">Waiting...</div>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", () => {
+      const output = document.getElementById("output");
+
+      output.textContent = "Processing...";
+
+      // BLOCK MAIN THREAD (simulates heavy JS work)
+      const start = performance.now();
+      while (performance.now() - start < 3000) {
+        // freeze UI for 3 seconds
+      }
+
+      output.textContent = "Done!";
+    });
+  </script>
+
+</body>
+</html>
+
+<!-- Fix
+Remove heavy main thread blocking work or make it async:
+
+setTimeout(() => {
+    const start = performance.now();
+
+    while (performance.now() - start < 1000) {
+    // reduced work + no full block
+    }
+
+    output.textContent = "Done!";
+}, 0);
+-->
